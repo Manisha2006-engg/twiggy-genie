@@ -1,10 +1,16 @@
 
+import os
 import httpx
 from fastmcp import FastMCP
 
 mcp = FastMCP("Twiggy Genie")
 
-API_BASE = "http://127.0.0.1:8000"
+# Local and Render API configuration
+API_PORT = os.getenv("PORT", "8000")
+API_BASE = os.getenv(
+    "API_BASE_URL",
+    f"http://127.0.0.1:{API_PORT}"
+)
 
 
 async def api_get(path: str, params: dict = None):
