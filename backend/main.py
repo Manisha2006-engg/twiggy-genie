@@ -1,4 +1,4 @@
-
+from backend.load_dataset import load_dataset
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from backend.agent import chat
@@ -31,6 +31,12 @@ app.add_middleware(
 @app.on_event("startup")
 def startup():
     create_tables()
+
+
+@app.on_event("startup")
+def startup():
+    create_tables()
+    load_dataset()
 
 
 # ---------------- DATA MODELS ----------------
