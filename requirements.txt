@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+pydantic
+fastmcp
+google-genai
+httpx
+python-dotenv
