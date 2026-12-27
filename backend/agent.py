@@ -102,12 +102,21 @@ async def chat(user_message: str, user_id: str):
 
         # Retrieve verified user profile.
         profile_result = await mcp_client.call_tool(
-            "get_user_profile",
-            {"user_id": user_id}
-        )
+    "get_user_profile",
+    {"user_id": user_id}
+)
 
-        profile = profile_result.structured_content
+if profile_result.is_error:
+    raise RuntimeError(
+        f"Profile tool failed: {profile_result.content}"
+    )
 
+profile = profile_result.structured_content
+
+if not profile:
+    raise RuntimeError(
+        f"Profile response is empty: {profile_result.content}"
+    )
         if not profile:
             return "Unable to retrieve your profile. Please try again."
 
