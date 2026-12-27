@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twiggy Genie | AI Food Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">🌿 Twiggy Genie</div>
+        <div class="tagline">Your AI Food Companion</div>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <h1>What are you craving today?</h1>
+            <p>Discover restaurants, explore menus and order with your AI food assistant.</p>
+        </section>
+
+        <section class="chat-card">
+            <div class="chat-header">
+                <div>
+                    <h2>✨ Genie Assistant</h2>
+                    <p>Online · Ready to help</p>
+                </div>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="message genie">
+                    Hi! I'm Twiggy Genie 🌿<br>
+                    I can help you find restaurants, explore dishes,
+                    manage your cart and place orders.
+                </div>
+            </div>
+
+            <form id="chatForm" class="chat-input">
+                <input
+                    type="text"
+                    id="userMessage"
+                    placeholder="Ask Genie anything about food..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="sendButton">Send ➤</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
